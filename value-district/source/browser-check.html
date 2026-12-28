@@ -15,7 +15,8 @@ function walk(keyName,frames){key('keydown',keyName);for(let i=0;i<frames;i++)st
 function click(label){const b=[...document.querySelectorAll('dialog button')].find(el=>el.textContent.startsWith(label));if(!b||b.disabled)throw Error('Missing action '+label);b.click();}
 function visit(choice){step();document.querySelector('#talk').click();click(choice);click('Back to the streets');}
 try{
-click('Begin investigation');step();walk('w',9);walk('a',40);walk('w',26);visit('Run a coached shift');
+click('Sound off');if(localStorage.getItem('sgl-interface-sound')!=='on')throw Error('Sound enable failed');
+click('Begin investigation');step();document.querySelector('#help').click();if(!document.querySelector('.guide'))throw Error('Guide missing');click('Sound on');click('Resume investigation');step();walk('w',9);walk('a',40);walk('w',26);visit('Run a coached shift');
 walk('d',80);visit('Fund a workflow owner');walk('d',10);walk('s',56);walk('a',10);visit('Name a change champion');
 walk('a',80);visit('Ask staff to flag errors');walk('d',40);walk('w',78);step();document.querySelector('#talk').click();click('Mr. Climate Setter');
 if(!document.querySelector('#heading').textContent.includes('evidence holds'))throw Error('Ending failed');
