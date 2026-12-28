@@ -21,3 +21,12 @@ test('field file and prior coaching unlock one-shift review',()=>{
  decide(r,1,2);decide(r,3,2);assert.equal(finish(r,5),r.value+2+25);
  assert.equal(collect(r,3),false);
 });
+
+import {newStreet,canEnter,stepStreet,busOverlap} from './street.js';
+test('bus blocks the crossing, yields to a stationary player, then clears the kerb',()=>{
+ const s=newStreet();s.bus.x=-5;const p={x:0,z:22};
+ for(let i=0;i<100;i++){stepStreet(s,p,.05);assert.equal(busOverlap(s.bus,p.x,p.z),false);}
+ assert.equal(s.bus.speed,0);assert.equal(canEnter(s,s.bus.x,22),false);
+ p.z=19;for(let i=0;i<150;i++)stepStreet(s,p,.05);
+ assert.ok(s.bus.x>4);assert.ok(canEnter(s,0,22));
+});
