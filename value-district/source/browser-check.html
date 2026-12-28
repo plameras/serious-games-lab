@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Release check</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
+<body><pre id="result">Starting</pre><script type="module">
+const html = await (await fetch('./index.html')).text();
+const source = new DOMParser().parseFromString(html,'text/html');
+for(const el of source.body.children)if(el.tagName!=='SCRIPT')document.body.append(el.cloneNode(true));
+let pending,clock=performance.now();
+window.requestAnimationFrame=cb=>{pending=cb;return 1;};
+const built=source.querySelector('script[type="module"][src]');
+if(!built)throw Error('Run this against a Vite production build');
+await import(built.getAttribute('src'));
+function step(){const fn=pending;if(!fn)throw Error('Missing frame');fn(clock+=50);}
+function key(type,key){dispatchEvent(new KeyboardEvent(type,{key}));}
+function walk(keyName,frames){key('keydown',keyName);for(let i=0;i<frames;i++)step();key('keyup',keyName);}
+function click(label){const b=[...document.querySelectorAll('dialog button')].find(el=>el.textContent.startsWith(label));if(!b||b.disabled)throw Error('Missing action '+label);b.click();}
+function visit(choice){step();document.querySelector('#talk').click();click(choice);click('Back to the streets');}
+try{
+click('Begin investigation');step();walk('w',9);walk('a',40);walk('w',26);visit('Run a coached shift');
+walk('d',80);visit('Fund a workflow owner');walk('d',10);walk('s',56);walk('a',10);visit('Name a change champion');
+walk('a',80);visit('Ask staff to flag errors');walk('d',40);walk('w',78);step();document.querySelector('#talk').click();click('Mr. Climate Setter');
+if(!document.querySelector('#heading').textContent.includes('evidence holds'))throw Error('Ending failed');
+if(!JSON.parse(localStorage.getItem('value-district-runs')).length)throw Error('Score missing');
+click('Replay case');click('Begin investigation');step();
+if(!document.querySelector('#stats').textContent.startsWith('0/4 clues · 5 shifts'))throw Error('Replay failed');
+document.querySelector('#result').textContent='PASS '+(document.querySelector('canvas').getContext('2d')?'tactical':'WebGL');
+}catch(e){document.querySelector('#result').textContent='FAIL '+e.message+' '+document.querySelector('#mission').textContent+' '+document.querySelector('#heading').textContent;}
+</script>
