@@ -12,3 +12,12 @@ test('all affordable routes can complete; replay starts clean',()=>{
  visit(newCase(1));assert.deepEqual(newCase(2).visits,{});
 });
 test('leaderboard sorts and caps entries',()=>{const rows=Array.from({length:10},(_,score)=>({score}));const out=record(rows,{score:12});assert.equal(out.length,8);assert.equal(out[0].score,12);});
+
+import {collect,shiftCost} from './case.js';
+test('field file and prior coaching unlock one-shift review',()=>{
+ const r=newCase(0);assert.equal(shiftCost(r,2,0),2);
+ assert.ok(collect(r,2));assert.equal(collect(r,2),false);assert.equal(shiftCost(r,2,0),2);
+ decide(r,0,0);assert.equal(shiftCost(r,2,0),1);decide(r,2,0);assert.equal(r.credits,2);
+ decide(r,1,2);decide(r,3,2);assert.equal(finish(r,5),r.value+2+25);
+ assert.equal(collect(r,3),false);
+});

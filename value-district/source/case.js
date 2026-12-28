@@ -20,14 +20,31 @@ export const sites = [
  ['Send a launch message',0,3,'Awareness rises briefly. The old incentives survive.']]}
 ];
 export const hall={name:'Drawing Room',x:0,z:-22,color:'#e2da9d'};
-export function newCase(first){return {first,credits:5,visits:{},value:0,dispatch:false,closed:false};}
+export function newCase(first){return {first,credits:5,files:{},visits:{},value:0,dispatch:false,closed:false};}
+export const files = [
+ {x:-18,z:-7,title:'Shift rota',note:'Night staff receive the software but no supervised practice.'},
+ {x:12,z:-12,title:'Handoff log',note:'Every approved claim is still retyped by the desk team.'},
+ {x:-12,z:13,title:'Audit slip',note:'Two versions of one source record produced conflicting advice.'},
+ {x:21,z:13,title:'Sponsor diary',note:'The launch was attended. Every follow-up review was skipped.'}
+];
+export function collect(run,id){
+ if(run.closed || !files[id] || run.files[id]) return false;
+ run.files[id]=true;
+ return true;
+}
+export function shiftCost(run,id,choice){
+ const cost=sites[id].options[choice][1];
+ // Coached reviewers can staff the Vault using its documented audit trail.
+ if(id===2 && choice===0 && run.visits[0]===0 && run.files[2]) return cost-1;
+ return cost;
+}
 export function decide(run,id,choice){
  const option=sites[id]?.options[choice];
- if(run.closed||!option||Object.hasOwn(run.visits,id)||option[1]>run.credits)return false;
- run.credits-=option[1];run.value+=option[2];run.visits[id]=choice;return true;
+ if(run.closed||!option||Object.hasOwn(run.visits,id)||shiftCost(run,id,choice)>run.credits)return false;
+ run.credits-=shiftCost(run,id,choice);run.value+=option[2];run.visits[id]=choice;return true;
 }
 export function finish(run,accused){
  if(run.closed||Object.keys(run.visits).length!==4||!suspects[accused])return null;
- run.closed=true;return run.value+(accused===5?25:5)+(run.dispatch?5:0);
+ run.closed=true;return run.value+Object.keys(run.files).length*2+(accused===5?25:5)+(run.dispatch?5:0);
 }
 export function record(rows,entry){return [...rows,entry].sort((a,b)=>b.score-a.score).slice(0,8);}
