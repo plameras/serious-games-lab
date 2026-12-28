@@ -1,4 +1,4 @@
-# Value City Detectives
+# The Vanishing Pilot
 A single-player, browser-based investigation adapted from Samantha Matsa’s workshop. Walk through four districts, interview witnesses, allocate five staff shifts and make a final accusation. The moving courier is optional. Score is intervention value plus evidence-based deduction and the courier bonus. Rankings store the best eight completed cases on the current browser.
 
 ## Development
