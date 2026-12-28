@@ -20,7 +20,7 @@ $('#help').onclick=help;
 soundControl($('#sound'));
 document.addEventListener('click',()=>soundControl($('#sound')));
 function start(){
- playing=false;page('District investigations','Who Killed AI Value?', '<p>A citywide AI pilot worked in the demo. On Monday morning, the queues were just as long. Find out why.</p><p><b>Your assignment</b><br>Interview four witnesses, spend five staff shifts, and take your evidence to the Drawing Room.</p><label>First suspicion<select id="first">'+suspects.map((v,i)=>'<option value="'+i+'">'+v+' · '+theories[i]+'</option>').join('')+'</select></label>'+guide+'');
+ playing=false;page('District investigations','Value City Detectives', '<p>A citywide AI pilot worked in the demo. On Monday morning, the queues were just as long. Find out why.</p><p><b>Your assignment</b><br>Interview four witnesses, spend five staff shifts, and take your evidence to the Drawing Room.</p><label>First suspicion<select id="first">'+suspects.map((v,i)=>'<option value="'+i+'">'+v+' · '+theories[i]+'</option>').join('')+'</select></label>'+guide+'');
  action('Begin investigation',()=>{run=newCase(Number($('#first').value));Object.assign(p,{x:0,z:4,moving:false,angle:0});t=0;goal=0;playing=true;cue();leave();},true);
  soundControl(action('Sound off',()=>{}));
 }
